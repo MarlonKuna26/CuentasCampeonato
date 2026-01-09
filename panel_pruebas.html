@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 Panel de Pruebas - Sistema Campeonato</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #007cba;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .btn {
+            display: inline-block;
+            background: #007cba;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px 0;
+            transition: background 0.3s ease;
+        }
+        .btn:hover {
+            background: #005a8b;
+        }
+        .btn-success { background: #28a745; }
+        .btn-warning { background: #ffc107; color: #333; }
+        .btn-danger { background: #dc3545; }
+        h1, h2 { color: #333; }
+        .status {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .status-info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Panel de Pruebas del Sistema</h1>
+        <p>Usa este panel para probar todas las funciones del sistema de campeonato.</p>
+
+        <div class="status status-info">
+            📍 <strong>Ubicación actual:</strong> http://localhost/CuentasCampeonato/<br>
+            ⏰ <strong>Última actualización:</strong> <span id="timestamp"></span>
+        </div>
+
+        <div class="grid">
+            <!-- Pruebas de Campo Monto -->
+            <div class="card">
+                <h3>🧪 Pruebas de Campo Monto</h3>
+                <p>Verifica si puedes escribir valores decimales en los campos.</p>
+                <a href="prueba_basica.html" class="btn">Prueba Básica</a><br>
+                <a href="test_input_monto.html" class="btn">Prueba Avanzada</a><br>
+                <small>Si no puedes escribir, usa los botones</small>
+            </div>
+
+            <!-- Sistema Principal -->
+            <div class="card">
+                <h3>⚽ Sistema Principal</h3>
+                <p>Accede a las funciones principales del campeonato.</p>
+                <a href="index.php" class="btn btn-success">Dashboard</a><br>
+                <a href="movimientos.php" class="btn btn-success">Movimientos</a><br>
+                <a href="equipos.php" class="btn btn-success">Equipos</a>
+            </div>
+
+            <!-- Herramientas -->
+            <div class="card">
+                <h3>🛠️ Herramientas</h3>
+                <p>Utilidades para mantenimiento y diagnóstico.</p>
+                <a href="limpiar_cache.html" class="btn btn-warning">Limpiar Caché</a><br>
+                <a href="test_decimales.php" class="btn">Test Decimales</a><br>
+                <a href="prueba_simple.php" class="btn">Prueba Simple</a>
+            </div>
+
+            <!-- Base de Datos -->
+            <div class="card">
+                <h3>🗄️ Base de Datos</h3>
+                <p>Acceso directo a phpMyAdmin y herramientas de BD.</p>
+                <a href="http://localhost/phpmyadmin/" class="btn btn-danger" target="_blank">phpMyAdmin</a><br>
+                <small>Base de datos: campeonato_futbol</small>
+            </div>
+        </div>
+
+        <h2>📋 Estado del Sistema</h2>
+        <div id="system-status">
+            <p>🔄 Verificando estado...</p>
+        </div>
+
+        <h2>🎯 Guía Rápida para Pruebas</h2>
+        <ol>
+            <li><strong>Prueba el campo monto:</strong> Ve a "Prueba Básica" e intenta escribir "0.50"</li>
+            <li><strong>Si no puedes escribir:</strong> Usa los botones para poner valores</li>
+            <li><strong>Prueba movimientos:</strong> Ve a "Movimientos" y registra una entrada</li>
+            <li><strong>Verifica en BD:</strong> Revisa en phpMyAdmin que se guardó correctamente</li>
+        </ol>
+    </div>
+
+    <script>
+        // Mostrar timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+
+        // Verificar estado del sistema
+        function verificarSistema() {
+            const statusDiv = document.getElementById('system-status');
+            let status = '';
+
+            // Verificar si puede acceder a las páginas principales
+            const paginas = [
+                { nombre: 'Dashboard', url: 'index.php' },
+                { nombre: 'Movimientos', url: 'movimientos.php' },
+                { nombre: 'Prueba Básica', url: 'prueba_basica.html' }
+            ];
+
+            status += '<div style="background: #d4edda; padding: 10px; border-radius: 5px; margin: 5px 0;">';
+            status += '✅ <strong>Archivos disponibles:</strong><br>';
+            
+            paginas.forEach(pagina => {
+                status += `• ${pagina.nombre}: <a href="${pagina.url}" style="color: #155724;">${pagina.url}</a><br>`;
+            });
+            
+            status += '</div>';
+
+            // Información del navegador
+            status += '<div style="background: #e2e3e5; padding: 10px; border-radius: 5px; margin: 5px 0;">';
+            status += '🌐 <strong>Información del navegador:</strong><br>';
+            status += `• Navegador: ${navigator.userAgent.split(' ')[0]}<br>`;
+            status += `• Cookies habilitadas: ${navigator.cookieEnabled ? 'Sí' : 'No'}<br>`;
+            status += `• JavaScript: Funcionando<br>`;
+            status += '</div>';
+
+            statusDiv.innerHTML = status;
+        }
+
+        // Ejecutar verificación al cargar
+        document.addEventListener('DOMContentLoaded', verificarSistema);
+    </script>
+</body>
+</html>

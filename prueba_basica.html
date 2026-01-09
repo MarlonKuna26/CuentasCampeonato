@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Simple - Campo Monto</title>
+</head>
+<body style="font-family: Arial; margin: 40px; background: #f0f0f0;">
+    
+    <div style="background: white; padding: 30px; border-radius: 10px; max-width: 500px;">
+        <h1>🧪 Prueba Súper Simple</h1>
+        <p>Vamos a probar si puedes escribir en este campo básico:</p>
+        
+        <h3>Campo 1: Input básico</h3>
+        <input type="text" 
+               id="test1" 
+               placeholder="Escribe aquí cualquier cosa"
+               style="width: 100%; padding: 15px; font-size: 18px; border: 2px solid #ccc; border-radius: 5px;">
+        
+        <h3>Campo 2: Para monto</h3>
+        <input type="text" 
+               id="monto" 
+               placeholder="Escribe: 0.50"
+               style="width: 100%; padding: 15px; font-size: 18px; border: 2px solid #007cba; border-radius: 5px;">
+        
+        <h3>Botones de prueba:</h3>
+        <button onclick="document.getElementById('monto').value='0.50'" 
+                style="padding: 10px 20px; margin: 5px; background: #007cba; color: white; border: none; border-radius: 5px;">
+            Poner $0.50
+        </button>
+        <button onclick="document.getElementById('monto').value='1.25'" 
+                style="padding: 10px 20px; margin: 5px; background: #28a745; color: white; border: none; border-radius: 5px;">
+            Poner $1.25
+        </button>
+        <button onclick="document.getElementById('monto').value='10.00'" 
+                style="padding: 10px 20px; margin: 5px; background: #ffc107; color: black; border: none; border-radius: 5px;">
+            Poner $10.00
+        </button>
+        
+        <h3>Resultado en tiempo real:</h3>
+        <div id="resultado" style="background: #e9ecef; padding: 15px; border-radius: 5px; font-family: monospace;">
+            Escribe algo en el campo de monto...
+        </div>
+        
+        <h3>Instrucciones:</h3>
+        <ul style="background: #d4edda; padding: 15px; border-radius: 5px;">
+            <li><strong>Prueba 1:</strong> Haz clic en el campo básico y escribe "hola"</li>
+            <li><strong>Prueba 2:</strong> Haz clic en el campo de monto y escribe "0.50"</li>
+            <li><strong>Prueba 3:</strong> Si no puedes escribir, usa los botones</li>
+            <li><strong>Resultado:</strong> Debería mostrar lo que escribiste abajo</li>
+        </ul>
+        
+        <div style="margin-top: 20px;">
+            <a href="movimientos.php" style="color: #007cba;">← Volver a movimientos</a>
+        </div>
+    </div>
+
+    <script>
+        // Mostrar lo que escribes en tiempo real
+        document.getElementById('monto').addEventListener('input', function() {
+            const valor = this.value;
+            const resultado = document.getElementById('resultado');
+            
+            if (valor === '') {
+                resultado.textContent = 'Campo vacío...';
+                resultado.style.background = '#e9ecef';
+            } else {
+                resultado.textContent = `Escribiste: "${valor}" (Longitud: ${valor.length} caracteres)`;
+                resultado.style.background = '#d4edda';
+            }
+        });
+        
+        // También para el campo básico
+        document.getElementById('test1').addEventListener('input', function() {
+            console.log('Campo básico:', this.value);
+        });
+        
+        // Detectar si puede escribir
+        setTimeout(() => {
+            const campo = document.getElementById('monto');
+            campo.focus();
+            
+            // Intentar escribir programáticamente
+            campo.value = 'PRUEBA';
+            campo.dispatchEvent(new Event('input'));
+            
+            setTimeout(() => {
+                if (campo.value === 'PRUEBA') {
+                    alert('✅ El campo funciona! Ahora borra "PRUEBA" y escribe 0.50');
+                } else {
+                    alert('❌ Hay un problema. Usa los botones por ahora.');
+                }
+            }, 100);
+        }, 1000);
+    </script>
+</body>
+</html>

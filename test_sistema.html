@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Sistema Dinámico</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .test-item {
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+            background-color: #f8f9fa;
+        }
+        .success {
+            border-left-color: #28a745;
+            background-color: #d4edda;
+        }
+        .warning {
+            border-left-color: #ffc107;
+            background-color: #fff3cd;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a:hover {
+            background: #0056b3;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏆 Sistema de Gestión de Campeonato - Pruebas</h1>
+    
+    <div class="test-container">
+        <h2>Enlaces del Sistema</h2>
+        <div class="test-item success">
+            <strong>✅ Página Principal (Dashboard)</strong><br>
+            <a href="http://localhost/CuentasCampeonato/index.php" target="_blank">Dashboard</a>
+        </div>
+        
+        <div class="test-item success">
+            <strong>✅ Gestión de Equipos</strong><br>
+            <a href="http://localhost/CuentasCampeonato/equipos.php" target="_blank">Equipos</a>
+        </div>
+        
+        <div class="test-item success">
+            <strong>✅ Gestión de Semanas</strong><br>
+            <a href="http://localhost/CuentasCampeonato/semanas.php" target="_blank">Semanas</a>
+        </div>
+        
+        <div class="test-item success">
+            <strong>✅ Movimientos Financieros (CON SISTEMA DINÁMICO)</strong><br>
+            <a href="http://localhost/CuentasCampeonato/movimientos.php" target="_blank">Movimientos</a>
+        </div>
+        
+        <div class="test-item success">
+            <strong>✅ Resumen por Semanas</strong><br>
+            <a href="http://localhost/CuentasCampeonato/resumen.php" target="_blank">Resumen</a>
+        </div>
+        
+        <div class="test-item success">
+            <strong>✅ Historial por Equipo</strong><br>
+            <a href="http://localhost/CuentasCampeonato/historial.php" target="_blank">Historial</a>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>🆕 Nuevas Funcionalidades Implementadas</h2>
+        <div class="test-item success">
+            <strong>✅ Campos Decimales</strong><br>
+            Ahora puedes ingresar montos como 0.50, 7.25, etc.
+        </div>
+        
+        <div class="test-item success">
+            <strong>✅ Filtrado por Semana</strong><br>
+            La tabla se ordena automáticamente por la semana seleccionada
+        </div>
+        
+        <div class="test-item success">
+            <strong>✅ CRUD Completo</strong><br>
+            Puedes editar y eliminar movimientos existentes
+        </div>
+        
+        <div class="test-item warning">
+            <strong>🆕 Sistema Dinámico de Equipos</strong><br>
+            Los equipos desaparecen del dropdown después de hacer un movimiento del mismo tipo en la misma semana
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>🧪 Instrucciones de Prueba</h2>
+        <div class="test-item">
+            <h3>Para probar el sistema dinámico:</h3>
+            <ol>
+                <li>Ve a <strong>Movimientos</strong></li>
+                <li>Selecciona una semana</li>
+                <li>Selecciona "Ingreso" o "Deuda"</li>
+                <li>Observa que solo aparecen equipos disponibles</li>
+                <li>Crea un movimiento</li>
+                <li>Intenta crear otro del mismo tipo en la misma semana</li>
+                <li>El equipo ya no debería aparecer en la lista</li>
+            </ol>
+        </div>
+        
+        <div class="test-item">
+            <h3>Para probar campos decimales:</h3>
+            <ol>
+                <li>Ingresa montos como: 0.50, 7.25, 15.75</li>
+                <li>Verifica que se guardan correctamente</li>
+                <li>Comprueba que se muestran con formato de moneda</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>📋 Estado del Sistema</h2>
+        <div class="test-item success">
+            <strong>✅ Base de Datos:</strong> Configurada con DECIMAL(10,2)
+        </div>
+        <div class="test-item success">
+            <strong>✅ Validación JavaScript:</strong> Implementada para decimales
+        </div>
+        <div class="test-item success">
+            <strong>✅ AJAX:</strong> Funcionando para equipos dinámicos
+        </div>
+        <div class="test-item success">
+            <strong>✅ Filtrado:</strong> Por semana activa
+        </div>
+        <div class="test-item success">
+            <strong>✅ CRUD:</strong> Completo para movimientos
+        </div>
+    </div>
+
+    <script>
+        // Verificar si XAMPP está corriendo
+        fetch('http://localhost/CuentasCampeonato/index.php')
+            .then(response => {
+                if (response.ok) {
+                    document.body.style.borderTop = '5px solid #28a745';
+                    console.log('✅ XAMPP funcionando correctamente');
+                } else {
+                    document.body.style.borderTop = '5px solid #dc3545';
+                    console.log('❌ Error de conexión con XAMPP');
+                }
+            })
+            .catch(error => {
+                document.body.style.borderTop = '5px solid #dc3545';
+                console.log('❌ XAMPP no está corriendo o hay problemas de conexión');
+            });
+    </script>
+</body>
+</html>

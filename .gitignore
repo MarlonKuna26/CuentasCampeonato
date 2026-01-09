@@ -1,0 +1,33 @@
+# Archivos de configuración local
+*.log
+*.tmp
+*.temp
+*.cache
+
+# Carpeta de uploads (imágenes subidas por usuarios)
+uploads/*
+!uploads/.gitkeep
+
+# Archivos de base de datos temporales
+*.sqlite
+*.db
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos PHP temporales
+*.php~
+*.bak
+
+# Archivos de configuración sensibles (si los hay)
+config.local.php
+
+# Archivos de Windows
+desktop.ini

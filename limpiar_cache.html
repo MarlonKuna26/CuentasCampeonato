@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔄 Limpiar Caché - Sistema Campeonato</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 50px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-success {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+        }
+        .btn-warning {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+        }
+        .instructions {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .instructions h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        .version-info {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Actualización del Sistema</h1>
+        <p>El sistema se ha actualizado con un nuevo campo de monto más compatible.</p>
+
+        <div class="version-info">
+            <strong>📅 Versión:</strong> 3 de Diciembre 2025 - v2.1<br>
+            <strong>🔧 Cambios:</strong> Campo monto universal, compatible con todos los navegadores<br>
+            <strong>⏰ Última actualización:</strong> <span id="timestamp"></span>
+        </div>
+
+        <div class="instructions">
+            <h3>🧹 Instrucciones para Limpiar Caché:</h3>
+            <ol>
+                <li><strong>Chrome/Edge:</strong> Ctrl + Shift + Delete → Elegir "Todo el tiempo" → Limpiar</li>
+                <li><strong>Firefox:</strong> Ctrl + Shift + Delete → Elegir "Todo" → Limpiar ahora</li>
+                <li><strong>Safari:</strong> Cmd + Option + E → Vaciar caché</li>
+                <li><strong>Rápido:</strong> Presiona Ctrl + F5 para forzar recarga</li>
+            </ol>
+            
+            <h3>✅ Verificar Funcionamiento:</h3>
+            <ul>
+                <li>El campo monto debe permitir escribir libremente</li>
+                <li>Debe mostrar estado en tiempo real (verde = válido)</li>
+                <li>Debe aceptar: 0.50, 1.25, 7.75, 10.00</li>
+                <li>Debe auto-formatear al terminar de escribir</li>
+            </ul>
+        </div>
+
+        <div style="margin: 30px 0;">
+            <button onclick="limpiarCacheNavegador()" class="btn btn-warning">🧹 Limpiar Caché Automático</button>
+            <a href="test_input_monto.html" class="btn">🧪 Probar Campo</a>
+            <a href="movimientos.php" class="btn btn-success">💰 Ir a Movimientos</a>
+            <a href="index.php" class="btn">🏠 Dashboard</a>
+        </div>
+
+        <div id="status" style="margin-top: 20px; padding: 15px; border-radius: 6px;"></div>
+    </div>
+
+    <script>
+        // Mostrar timestamp actual
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+
+        function limpiarCacheNavegador() {
+            const status = document.getElementById('status');
+            
+            try {
+                // Intentar limpiar localStorage
+                if (typeof(Storage) !== "undefined") {
+                    localStorage.clear();
+                    sessionStorage.clear();
+                }
+                
+                // Forzar recarga sin caché
+                location.reload(true);
+                
+                status.innerHTML = `
+                    <div style="background: #d4edda; color: #155724; padding: 15px; border-radius: 6px;">
+                        ✅ <strong>Caché limpiado!</strong><br>
+                        La página se está recargando sin caché...
+                    </div>
+                `;
+                
+            } catch(e) {
+                status.innerHTML = `
+                    <div style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 6px;">
+                        ⚠️ <strong>Limpiar manualmente:</strong><br>
+                        Presiona <code>Ctrl + Shift + Delete</code> y limpia el caché del navegador.
+                    </div>
+                `;
+            }
+        }
+
+        // Auto-limpiar caché al cargar
+        if (performance.navigation.type !== 1) {
+            // Solo si no es una recarga
+            setTimeout(() => {
+                if (confirm('¿Quieres limpiar el caché automáticamente para ver los últimos cambios?')) {
+                    limpiarCacheNavegador();
+                }
+            }, 1000);
+        }
+
+        // Detectar tipo de navegador
+        const navegador = navigator.userAgent;
+        let tipoNavegador = 'Desconocido';
+        
+        if (navegador.includes('Chrome')) tipoNavegador = 'Chrome';
+        else if (navegador.includes('Firefox')) tipoNavegador = 'Firefox';
+        else if (navegador.includes('Safari')) tipoNavegador = 'Safari';
+        else if (navegador.includes('Edge')) tipoNavegador = 'Edge';
+        
+        console.log('🌐 Navegador detectado:', tipoNavegador);
+        console.log('📱 Dispositivo:', /Mobile|Android|iPhone|iPad/.test(navegador) ? 'Móvil' : 'Escritorio');
+        console.log('🔄 Caché limpiado automáticamente');
+    </script>
+</body>
+</html>
